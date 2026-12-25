@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.venv/
+hf-site/
+.DS_Store
+tasks.json

@@ -1,0 +1,124 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://api.github.com; frame-src 'self' about:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; worker-src blob:; media-src blob: data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,"><title>Bounty Radar</title><style>:root{--ink:#21213e;--accent:#f3ce67;--hi:#6d50b0;--line:#e1deec;--bg:#f6f4fa;--surface:#ffffff}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-wrap:anywhere}
+header,main{max-width:1240px;width:94%;margin:auto}header,.row,.word,nav,.actions{display:flex;align-items:center;gap:10px}header,.row{justify-content:space-between}header{min-height:82px}.row,.actions{flex-wrap:wrap}header strong{font-size:1.21rem;letter-spacing:-.04em}small{display:block;font-size:.78rem;opacity:.78;font-weight:600}.word{line-height:1.3}.insignia{font-size:1.55rem;width:44px;flex:none;display:grid;place-items:center;height:44px;color:var(--accent);background:var(--ink);border-radius:14px}nav{flex-shrink:0}button,select,input,textarea{font:inherit;max-width:100%;padding:10px 13px;border:1px solid var(--line);background:var(--surface);border-radius:10px;color:inherit;min-width:0}button,select{cursor:pointer;font-size:.9rem;font-weight:600}button:hover:not(:disabled){box-shadow:0 0 0 2px var(--hi)}button:disabled{opacity:.45;cursor:default}.primary{color:var(--accent);background:var(--ink);border-color:transparent}#stat svg{vertical-align:middle}main{padding:10px 0 50px}article,aside,dialog,.panel{color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;min-width:0}dialog{width:min(94%,480px)}dialog::backdrop{background:#111b2bc2}dialog .row{margin-bottom:14px}h1,h2,h3,p{margin:0 0 14px}h1{font-size:clamp(1.85rem,3.4vw,3.05rem);letter-spacing:-.045em;line-height:1.15;margin:8px 0}h2{font-size:1.23rem}p{opacity:.86}.hero{margin:5px 0 25px}.hero small{font:bold .78rem/1.3 Consolas,monospace;letter-spacing:.12em}.hero p{max-width:860px;margin-bottom:0}.layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(290px,1fr);gap:18px;align-items:start}.stack{display:grid;gap:16px;min-width:0}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}label{display:block;font-size:.88rem;font-weight:600;margin-bottom:11px}label input,label select,textarea{width:100%;display:block;margin-top:5px;font-size:1rem;font-weight:400}input[type=range]{padding:0;accent-color:var(--hi)}#toast:not(:empty){position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--surface);border-radius:13px;padding:13px 22px;z-index:9}.big{font-size:clamp(1.7rem,4vw,3.35rem);font-weight:730;letter-spacing:-.05em;font-variant-numeric:tabular-nums;line-height:1.2}.metric{padding:15px;border-radius:13px;background:var(--bg)}.metric b{font-size:1.37rem}.scroll{overflow:auto}table{width:100%;text-align:start;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:12px 9px;border-bottom:1px solid var(--line);text-align:start}th{font-size:.79rem;opacity:.85}canvas{display:block;max-width:100%}.frame{width:100%;border:none;border-radius:15px;background:#080f1f;display:block;height:calc(100dvh - 160px);min-height:440px}.bar{margin-bottom:10px;font-size:.86rem}.bar p{flex:1;margin:0;min-width:165px}.wide{width:100%}[hidden]{display:none!important}hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+@media(max-width:810px){.layout{grid-template-columns:1fr}#stat span{display:none}article,aside,.panel{padding:16px}.insignia{width:35px;height:35px;border-radius:10px}header strong{font-size:1rem}header{min-height:67px}.word{gap:6px}nav{gap:5px}nav select{min-width:0;width:94px;font-size:.79rem;padding:9px 5px}nav button{padding:9px}button{padding:9px 11px}.frame{height:calc(100dvh - 186px)}main{padding-top:3px}.hero{margin-bottom:18px}h1{font-size:1.75rem}.actions{gap:6px}}
+</style></head><body>
+<header></header><main></main><dialog></dialog><div id="toast" role="status"></div><script>const APP={"id":"bounty-radar","brand":"Bounty Radar","icon":"◎","tag":"EV / HOUR"},TEXT={"stats":"使用统计|使用統計|Usage|利用状況|사용 통계|Uso|Utilisation|Nutzung|Uso|Статистика|الاستخدام","privacy":"默认关闭。仅在此浏览器统计近 30 天的次数，不上传。停用即清除。|預設關閉。只在此瀏覽器統計近 30 天的次數，不上傳。停用即清除。|Off by default. Counts for 30 days stay in this browser. Switch off to erase.|初期設定はオフ。30 日分の回数を端末に保存。オフで消去。|기본 꺼짐. 이 브라우저에 30일간 횟수만 저장하며 끄면 삭제합니다.|Desactivado por defecto. Recuentos locales de 30 días. Desactiva para borrar.|Désactivé par défaut. Compteurs locaux sur 30 jours. Désactiver pour effacer.|Standardmäßig aus. Zählt 30 Tage lokal. Ausschalten löscht alles im Zähler.|Desativado por padrão. Contagens locais de 30 dias. Desative para apagar.|По умолчанию выключено. Счётчики за 30 дней хранятся локально. Отключение их удаляет.|معطّل افتراضياً. تُحفظ الأعداد محلياً لمدة ٣٠ يوماً وتُمسح عند التعطيل.","opens":"打开|開啟|Opens|起動|실행|Aperturas|Ouvertures|Aufrufe|Aberturas|Запуски|مرات الفتح","uses":"操作|操作|Actions|操作|동작|Acciones|Actions|Aktionen|Ações|Действия|الإجراءات","exports":"导出次数|匯出次數|Exports|出力数|내보낸 횟수|Exportaciones|Exports|Exporte|Exportações|Выгрузки|مرات التصدير","on":"开启统计|開啟統計|Enable|有効にする|켜기|Activar|Activer|Aktivieren|Ativar|Включить|تفعيل","off":"停用并清除|停用並清除|Disable and erase|停止して消去|끄고 삭제|Desactivar y borrar|Désactiver et effacer|Ausschalten und löschen|Desativar e apagar|Отключить и очистить|تعطيل ومسح","export":"导出|匯出|Export|出力|내보내기|Exportar|Exporter|Exportieren|Exportar|Экспорт|تصدير","error":"操作失败，请检查输入和浏览器设置|操作失敗，請檢查輸入與瀏覽器設定|Check your input and browser settings|入力とブラウザ設定を確認してください|입력 및 브라우저 설정을 확인하세요|Revisa los datos y el navegador|Vérifiez les données et le navigateur|Eingaben und Browser prüfen|Confira a entrada e o navegador|Проверьте ввод и браузер|تحقق من البيانات وإعدادات المتصفح","reset":"重置|重設|Reset|リセット|초기화|Restablecer|Réinitialiser|Zurücksetzen|Redefinir|Сброс|إعادة ضبط","save":"保存|儲存|Save|保存|저장|Guardar|Enregistrer|Speichern|Salvar|Сохранить|حفظ","del":"删除|刪除|Delete|削除|삭제|Eliminar|Supprimer|Löschen|Excluir|Удалить|حذف","demo":"示例|範例|Example|例|예시|Ejemplo|Exemple|Beispiel|Exemplo|Пример|مثال","title":"悬赏机会雷达|懸賞機會雷達|Bounty shortlist|報奨案件の比較|보상 기회 비교|Radar de recompensas|Comparateur de primes|Prämienvergleich|Radar de recompensas|Сравнение задач|رادار المكافآت","intro":"按预期净时薪排序。示例为虚构数据，四项概率由你判断。可导入公开任务并排除已被领取的项目。|按預期淨時薪排序。範例虛構，四項機率由你判斷。可匯入公開任務並排除已被領取的項目。|Rank by expected net earnings per hour. Examples are fictional. Set four probabilities, import public issues and exclude claimed work.|期待純時給順。例は架空です。4つの確率を設定し、公開案件を読み込み、受注済みを除外。|예상 순시급 순입니다. 예시는 가상입니다. 확률 네 개를 정하고 공개 작업을 가져와 선점된 건을 제외하세요.|Orden por ingreso neto esperado por hora. Ejemplos ficticios. Ajusta cuatro probabilidades, importa tareas y excluye las ocupadas.|Tri par gain net horaire attendu. Exemples fictifs. Estimez quatre probabilités, importez des tâches et excluez celles déjà prises.|Sortiert nach erwartetem Nettostundenlohn. Fiktive Beispiele. Vier Chancen schätzen, Aufgaben importieren und vergebene ausschließen.|Por ganho líquido esperado por hora. Exemplos fictícios. Ajuste quatro probabilidades, importe tarefas e exclua as já atribuídas.|По ожидаемому доходу в час. Примеры вымышлены. Задайте четыре вероятности, загрузите задачи и исключите занятые.|ترتيب حسب صافي العائد المتوقع للساعة. الأمثلة افتراضية. حدّد أربعة احتمالات واستورد المهام واستبعد المحجوزة.","name":"任务|任務|Task|案件|작업|Tarea|Tâche|Aufgabe|Tarefa|Задача|المهمة","reward":"赏金|賞金|Reward|報酬|보상|Premio|Prime|Prämie|Recompensa|Награда|المكافأة","cost":"成本|成本|Cost|費用|비용|Coste|Coût|Kosten|Custo|Расходы|التكلفة","hours":"工时|工時|Hours|時間|시간|Horas|Heures|Stunden|Horas|Часы|الساعات","eligible":"符合资格|符合資格|Eligible|資格|자격|Elegibilidad|Éligibilité|Zulassung|Elegibilidade|Допуск|الأهلية","finish":"完成|完成|Completion|完了|완료|Finalización|Achèvement|Abschluss|Conclusão|Выполнение|الإكمال","win":"胜出|勝出|Win|採用|채택|Victoria|Succès|Gewinn|Vitória|Победа|الفوز","paid":"回款|收款|Payment|入金|지급|Pago|Paiement|Zahlung|Pagamento|Выплата|الدفع","skip":"排除|排除|Exclude|除外|제외|Excluir|Exclure|Ausschließen|Excluir|Исключить|استبعاد","edit":"编辑|編輯|Edit|編集|수정|Editar|Modifier|Ändern|Editar|Править|تعديل","import":"追加导入|追加匯入|Append|追加|추가|Añadir|Ajouter|Anfügen|Anexar|Добавить|إضافة","search":"联网查找|連網搜尋|Search online|オンライン検索|온라인 검색|Buscar en línea|Rechercher en ligne|Online suchen|Buscar online|Искать в сети|بحث عبر الشبكة","notice":"仅向 GitHub 查询公开仓库名。新任务默认排除，请先核实条款。|僅向 GitHub 查詢公開儲存庫名。新任務預設排除，請先核實條款。|Only the public repository name goes to GitHub. New tasks are excluded until reviewed.|公開リポジトリ名だけを GitHub に送信。新規案件は確認まで除外。|공개 저장소 이름만 GitHub에 보냅니다. 새 작업은 검토 전 제외됩니다.|Solo se envía el repositorio público a GitHub. Tareas excluidas hasta su revisión.|Seul le dépôt public est envoyé à GitHub. Tâches exclues avant vérification.|Nur der öffentliche Repositoryname geht an GitHub. Neue Aufgaben zunächst ausgeschlossen.|Só o nome do repositório público vai ao GitHub. Tarefas excluídas até revisão.|В GitHub отправляется лишь имя публичного репозитория. Новые задачи исключены до проверки.|يُرسل اسم المستودع العام فقط إلى GitHub. تُستبعد المهام الجديدة حتى المراجعة."},DATA=null;
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),E=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const local={get(k){try{return JSON.parse(localStorage.getItem(APP.id+'.1.'+k))}catch{return null}},set(k,v){try{localStorage.setItem(APP.id+'.1.'+k,JSON.stringify(v));return true}catch{return false}},del(k){try{localStorage.removeItem(APP.id+'.1.'+k)}catch{}}}
+const codes='zh-CN zh-TW en ja ko es fr de pt ru ar'.split(' '),languages='简体中文 繁體中文 English 日本語 한국어 Español Français Deutsch Português Русский العربية'.split(' ')
+let lang=local.get('language')||((/^zh/i.test(navigator.language))?(/tw|hk|hant/i.test(navigator.language)?'zh-TW':'zh-CN'):navigator.language.split('-')[0])
+if(!codes.includes(lang))lang='en'
+const ix=()=>codes.indexOf(lang),tr=s=>s.split('|')[ix()]||s.split('|')[2],L=k=>tr(TEXT[k])
+const $main=$('main')
+function shell(){
+ document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr'
+ document.title=L('title')+' · '+APP.brand
+ $('header').innerHTML=`<div class="word"><span class="insignia">${APP.icon}</span><div><strong>${APP.brand}</strong><small>${L('title')}</small></div></div>
+ <nav><button id="stat" title="${L('stats')}"><svg width="17" height="17" viewBox="0 0 18 18" stroke="currentColor" stroke-width="3"><path d="M3 17V9 M9 17V1 M15 17V6"/></svg> <span>${L('stats')}</span></button><select id="lang" aria-label="Language">${codes.map((c,i)=>`<option value="${c}" ${c===lang?'selected':''}>${languages[i]}</option>`).join('')}</select></nav>`
+ $('#lang').onchange=e=>{lang=e.target.value;local.set('language',lang);shell();render()}
+ $('#stat').onclick=stats
+}
+const btn=(id,text,cls='')=>`<button id="${id}" class="${cls}">${text}</button>`
+function head(){return `<section class="hero"><div><small>${APP.tag}</small><h1>${L('title')}</h1><p>${L('intro')}</p></div></section>`}
+function toast(v){const o=$('#toast');o.textContent=v;clearTimeout(toast.timer);toast.timer=setTimeout(()=>o.textContent='',3000)}
+function exportFile(name,s,type='text/plain'){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:type+';charset=utf-8'}));a.download=APP.id+'-'+name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1800)
+}
+function readStats(){
+ let obj=local.get('events')
+ if(!obj||Array.isArray(obj)||typeof obj!=='object')return null
+ const d=Math.floor(Date.now()/86400000)
+ for(let k in obj)if(!/^\d+$/.test(k)||+k<d-29||+k>d||!Array.isArray(obj[k])||obj[k].length!==3||!obj[k].every(n=>Number.isSafeInteger(n)&&n>=0&&n<=1e7))delete obj[k]
+ return obj
+}
+function count(i=1){
+ const a=readStats();if(!a)return
+ const row=a[Math.floor(Date.now()/86400000)]??=[0,0,0]
+ row[i]++;local.set('events',a)
+}
+function stats(){
+ const d=$('dialog'),a=readStats(),s=Object.values(a||{}).reduce((v,row)=>v.map((n,i)=>n+row[i]),[0,0,0])
+ d.innerHTML=`<div class="row"><h2>${L('stats')}</h2>${btn('close','×')}</div><p>${L('privacy')}</p>${a?['opens','uses','exports'].map((k,i)=>`<div class="row"><span>${L(k)}</span><b>${s[i]}</b></div>`).join('')+btn('snapshot',L('export')):''} ${btn('opt',L(a?'off':'on'),'primary')}`
+ $('#close').onclick=()=>d.close()
+ $('#opt').onclick=()=>{if(a)local.del('events');else if(local.set('events',{}))count(0);else{d.close();toast(L('error'));return}stats()}
+ if(a)$('#snapshot').onclick=()=>exportFile('usage.json',JSON.stringify({product:APP.id,version:1,counts:s}),'application/json')
+ if(!d.open)d.showModal()
+}
+function download(name,s,mime){count(2);exportFile(name,s,mime)}
+function start(){shell();render();count(0)}
+
+const keys=['reward','cost','hours','eligible','finish','win','paid'],fields=[250,5,4,90,80,65,95]
+const example=(title,values)=>({title,...Object.fromEntries(keys.map((k,i)=>[k,values[i]])),demo:true,skip:false})
+let rows=local.get('tasks')??[example('CSV → JSON',fields),example('API docs',[180,0,2,100,85,90,95]),example('i18n',[500,15,8,75,80,40,85])],edit=-1
+const profit=r=>r.reward*r.eligible*r.finish*r.win*r.paid/1e8-r.cost
+const score=r=>profit(r)/Math.max(r.hours,.5)
+function clean(r){
+ if(typeof r.title!=='string'||!r.title.trim()||r.title.length>140||!keys.every((k,i)=>Number.isFinite(r[k])&&r[k]>=(i===2?.5:0)&&r[k]<=[1e8,1e8,1e5,100,100,100,100][i]))throw Error()
+ const link=typeof r.link==='string'&&/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/issues\/\d+$/.test(r.link)?r.link:''
+ return {title:r.title.trim(),...Object.fromEntries(keys.map(k=>[k,r[k]])),link,demo:r.demo===true,skip:r.skip===true}
+}
+function commit(){if(!local.set('tasks',rows))toast(L('error'));edit=-1;count();render()}
+function render(){
+ const cur=rows[edit],sorted=rows.map((r,i)=>({...r,i})).sort((a,b)=>Number(a.skip)-Number(b.skip)||score(b)-score(a))
+ $main.innerHTML=head()+`<div class="layout"><article>
+ <div class="row"><h2>EV / h　·　USD</h2><div class="actions">${btn('import',L('import')+' JSON')+btn('export',L('export'))}<input hidden id="file" type="file" accept=".json"></div></div>
+ <div id="ranking">${sorted.map((r,j)=>`<div style="padding:17px 0;border-bottom:1px solid var(--line);opacity:${r.skip?.57:1}">
+ <div class="row"><div><small>${r.demo?L('demo'):r.link?'GitHub':'#'+(j+1)}　$${r.reward} / ${r.hours} h</small>
+ <b>${r.link?`<a href="${E(r.link)}" rel="noreferrer noopener" target="_blank">${E(r.title)} ↗</a>`:E(r.title)}</b></div>
+ <b dir="ltr" style="font-size:1.4rem;color:var(--hi)">${r.skip?'—':score(r).toFixed(2)+' $/h'}</b></div>
+ <div class="row" style="margin-top:10px"><small>EV　$${profit(r).toFixed(2)}</small><div class="actions">${btn('edit'+r.i,L('edit'))+btn('ban'+r.i,L(r.skip?'reset':'skip'))+btn('del'+r.i,L('del'))}</div></div></div>`).join('')||'—'}</div>
+ <p style="margin-top:20px;font-size:.86rem">EV = ${L('reward')} × ${keys.slice(3).map(L).join(' × ')} − ${L('cost')}</p>
+ </article><aside><form><label>${cur?L('edit'):'＋'} · ${L('name')}<input id="title" required maxlength="140" value="${E(cur?.title||'')}"></label>
+ <div class="fields">${keys.map((k,i)=>`<label>${L(k)} ${i<2?'$':i>2?'%':''}<input required type="number" id="${k}" value="${cur?.[k]??fields[i]}" min="${i===2?.5:0}" max="${[1e8,1e8,1e5][i]??100}" step="any"></label>`).join('')}<div class="metric" dir="ltr"><small>EV / h</small><b id="live"></b></div></div>
+ <div class="actions" style="margin-top:14px">${btn('save',L('save'),'primary')}<button type="button" id="reset">${L('reset')}</button></div></form></aside></div>`
+ enableSearch()
+ function values(){return {...cur,title:$('#title').value,...Object.fromEntries(keys.map(k=>[k,$('#'+k).valueAsNumber]))}}
+ $('form').oninput=()=>{let s=score(values());$('#live').textContent=Number.isFinite(s)?s.toFixed(2):'—'};$('form').oninput()
+ $('form').onsubmit=e=>{e.preventDefault();try{const r=clean(values());if(cur)rows[edit]=r;else rows.push(r);commit()}catch{toast(L('error'))}}
+ $('#reset').onclick=()=>{edit=-1;render()}
+ rows.forEach((r,i)=>{
+  $('#ban'+i).onclick=()=>{r.skip=!r.skip;commit()}
+  $('#del'+i).onclick=()=>{if(confirm(L('del')+' · '+r.title+'?')){rows.splice(i,1);commit()}}
+  $('#edit'+i).onclick=()=>{edit=i;render();$('#title').focus()}
+ })
+ $('#import').onclick=()=>$('#file').click()
+ $('#file').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;if(f.size>1e6)throw Error()
+  const data=JSON.parse(await f.text());if(!Array.isArray(data)||data.length+rows.length>1000)throw Error()
+  rows.push(...data.map(clean));commit()
+ }catch{toast(L('error'))}}
+ $('#export').onclick=()=>download('tasks.json',JSON.stringify(rows,null,2),'application/json')
+}
+function enableSearch(){
+ $('#ranking').insertAdjacentHTML('beforebegin',`<details class="metric" style="margin-top:12px"><summary style="cursor:pointer">GitHub · ${L('search')}</summary>
+ <p style="margin:12px 0">${L('notice')}</p><div class="actions"><input dir="ltr" style="flex:1;min-width:130px" id="repo" placeholder="owner/repo" aria-label="GitHub" maxlength="140">${btn('lookup',L('search'),'primary')}</div></details>`)
+ $('#lookup').onclick=async e=>{
+  const el=e.currentTarget,repo=$('#repo').value.trim()
+  if(!/^[\w-]+\/[\w.-]+$/.test(repo))return toast(L('error'))
+  const q='is:public is:issue is:open no:assignee bounty in:title repo:'+repo
+  el.disabled=true;el.textContent='…'
+  try{
+   const res=await fetch('https://api.github.com/search/issues?per_page=50&q='+encodeURIComponent(q),{credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(15000)})
+   if(!res.ok)throw Error(res.status)
+   const {items}=await res.json()
+   if(!el.isConnected)return
+   const incoming=[]
+   for(const item of items){
+    if(item.assignees?.length||rows.some(r=>r.link===item.html_url)||/pentest|exploit|vulnerability|hacking|security bounty|bug bounty/i.test(item.title))continue
+    const amount=item.title.match(/\$\s*([0-9][0-9,]*(?:\.\d{1,2})?)(?![\w.])/)
+    const r=clean({title:item.title.slice(0,140),link:item.html_url,reward:amount?Math.min(1e8,Number(amount[1].replaceAll(',',''))):0,cost:0,hours:4,eligible:0,finish:0,win:0,paid:0,skip:true})
+    if(r.link)incoming.push(r)
+   }
+   if(incoming.length+rows.length>1000)throw Error()
+   if(incoming.length){rows.push(...incoming);commit()}
+   toast('GitHub　＋'+incoming.length)
+  }catch(err){toast(L('error')+' · GitHub '+(/^\d+$/.test(err.message)?err.message:''))}
+  finally{el.disabled=false;el.textContent=L('search')}
+ }
+}
+
+start()
+</script></body></html>
