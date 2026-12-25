@@ -24,15 +24,19 @@ jobs:
       - name: Report pending authorization
         if: vars.HF_OWNER == ''
         run: echo "Static build only. Configure an HF_SPACE_WRITE secret and HF_OWNER variable to publish." >> "$GITHUB_STEP_SUMMARY"
-      - name: Publish this Space
+      - name: Install the Hub client
         if: vars.HF_OWNER != ''
-        uses: huggingface/hub-sync@0a256d5f9129c1073dcd6ed93daf1a501cf98462 # v0.4.0
-        with:
-          github_repo_id: ${{ github.repository }}
-          huggingface_repo_id: ${{ vars.HF_OWNER }}/bounty-radar
-          hf_token: ${{ secrets.HF_SPACE_WRITE }}
-          subdirectory: hf-site
-          repo_type: space
-          space_sdk: static
-          private: "false"
-          delete_removed: "false"
+        run: python3 -m pip install --quiet "huggingface_hub==1.12.0"
+      - name: Update the existing Space
+        if: vars.HF_OWNER != ''
+        env:
+          HF_TOKEN: ${{ secrets.HF_SPACE_WRITE }}
+          HF_OWNER: ${{ vars.HF_OWNER }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+          api = HfApi()
+          api.upload_folder(repo_type="space", repo_id=os.environ["HF_OWNER"]+"/bounty-radar",
+              folder_path="hf-site", commit_message="Sync "+os.environ["GITHUB_SHA"][:12])
+          PY
